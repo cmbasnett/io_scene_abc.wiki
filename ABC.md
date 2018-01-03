@@ -1,34 +1,23 @@
 This page describes the format for the ABC models found in No One Lives Forever.
 
-# Data Types
-
-## `STRING`
-| Name   | Type         | Notes |
-|--------|--------------|-|
-| Length | `UINT16`
-| Data   | `UINT8[Length]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII)
-
-## `VECTOR`
-| Name   | Type         | Offset | Notes |
-|--------|--------------|--------|-|
-| X      | `FLOAT32` | `0x00` 
-| Y      | `FLOAT32` | `0x04` 
-| Z      | `FLOAT32` | `0x08` 
-
-## `QUATERNION`
-| Name   | Type         | Notes |
-|--------|--------------|-|
-| W      | `FLOAT32`
-| X      | `FLOAT32`
-| Y      | `FLOAT32`
-| Z      | `FLOAT32`
-
 # Sections
+The file lists sections.
+
+## Section
+Each section begins with it's type, followed by an absolute offset to the next section. The data that follows in the section is dependent on the section's type  (see .
+
+| Name | Type | Notes |
+|-|-|-|
+| Type | `STRING`
+| Next Section Offset | `UINT32` | Offset is relative to the beginning of the file.
+| Data | Variable (see below)
+
+## Section Data
 
 ## Header
 | Name   | Type         | Notes |
 |--------|--------------|-|
-| Version | `UINT32 | Always `0x12`
+| Version | `UINT32` | Always `0x12`?
 | Unknown | `UINT32`
 | Animation Count | `UINT32`
 | Node Count | `UINT32`
@@ -48,9 +37,45 @@ This page describes the format for the ABC models found in No One Lives Forever.
 |--------|--------------|--------|-|
 | Weight Count | `UINT32` | `0x00`
 | Piece Count | `UINT32` | `0x04`
-| Pieces | `Piece[PieceCount]` | `0x08`
+| Pieces | `PIECE[PIECE_COUNT]` | `0x08`
 
-# Structures
+## Nodes
+The nodes block is a flat list of the nodes in [depth-first traversal order](https://en.wikipedia.org/wiki/Depth-first_search).
+
+| Name   | Type         | Notes |
+|--------|--------------|-|
+| Nodes  | `NODE[NODE_COUNT]` | 
+
+## ChildModels
+## Animation
+## Sockets
+## AnimBindings
+
+
+
+# Data Types
+
+## `STRING`
+Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed).
+| Name   | Type         | Notes |
+|--------|--------------|-|
+| Length | `UINT16`
+| Data   | `UINT8[LENGTH]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII)
+
+## `VECTOR`
+| Name   | Type         | Offset | Notes |
+|--------|--------------|--------|-|
+| X      | `FLOAT32` | `0x00` 
+| Y      | `FLOAT32` | `0x04` 
+| Z      | `FLOAT32` | `0x08` 
+
+## `QUATERNION`
+| Name   | Type         | Notes |
+|--------|--------------|-|
+| W      | `FLOAT32`
+| X      | `FLOAT32`
+| Y      | `FLOAT32`
+| Z      | `FLOAT32`
 
 ## `PIECE`
 | Name   | Type         | Notes |
@@ -81,3 +106,12 @@ This page describes the format for the ABC models found in No One Lives Forever.
 | Node Index | `UINT32`
 | Location | `VECTOR`
 | Bias | `FLOAT32`
+
+## `NODE`
+| Name   | Type         | Notes |
+|--------|--------------|-|
+| Name | `STRING`
+| Index | `UINT16`
+| Unknown | `UINT8`
+| Matrix | `FLOAT32[16]`
+| Child Count | `UINT32`
