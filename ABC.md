@@ -57,6 +57,7 @@ The nodes block is a flat list of the nodes in [depth-first traversal order](htt
 
 ## `STRING`
 Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed).
+
 | Name   | Type         | Notes |
 |--------|--------------|-|
 | Length | `UINT16`
@@ -115,3 +116,21 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Unknown | `UINT8`
 | Matrix | `FLOAT32[16]`
 | Child Count | `UINT32`
+
+## `KEYFRAME_TRANSFORM`
+| Name | Type | Notes |
+|-|-|-|
+| Location | `VECTOR` |
+| Rotation | `QUATERNION` |
+
+## `ANIMATION`
+
+| Name | Type | Notes |
+|-|-|-|
+| Extents | `VECTOR`
+| Name | `STRING`
+| Unknown | `INT32` | Always `-1`
+| Framerate | `UINT32`
+| Keyframe Count | `UINT32`
+| Keyframes | `KEYFRAME[KEYFRAME_COUNT]`
+| Keyframe Transforms | `KEYFRAME_TRANSFORM[NODE_COUNT][KEYFRAME_COUNT]`
