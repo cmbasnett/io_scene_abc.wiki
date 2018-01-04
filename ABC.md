@@ -47,6 +47,11 @@ The nodes block is a flat list of the nodes in [depth-first traversal order](htt
 
 ## ChildModels
 ## Animation
+| Name | Type | Notes |
+|-|-|-|
+| Count | `UINT32`
+| Animations | `ANIMATION[COUNT]`
+
 ## Sockets
 ## AnimBindings
 This section appears to be redundantly listing the `Extents` of each `Animation` in the file.
