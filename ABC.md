@@ -49,6 +49,12 @@ The nodes block is a flat list of the nodes in [depth-first traversal order](htt
 ## Animation
 ## Sockets
 ## AnimBindings
+This section appears to be redundantly listing the `Extents` of each `Animation` in the file.
+
+| Name | Type | Notes |
+|-|-|-|
+| Count | `UINT32`
+| AnimBindings | `AnimBinding[Count]`
 
 # Data Types
 
@@ -127,12 +133,6 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Matrix | `FLOAT32[16]`
 | Child Count | `UINT32`
 
-## `KEYFRAME_TRANSFORM`
-| Name | Type | Notes |
-|-|-|-|
-| Location | `VECTOR` |
-| Rotation | `QUATERNION` |
-
 ## `ANIMATION`
 
 | Name | Type | Notes |
@@ -144,6 +144,18 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Keyframe Count | `UINT32`
 | Keyframes | `KEYFRAME[KEYFRAME_COUNT]`
 | Keyframe Transforms | `KEYFRAME_TRANSFORM[NODE_COUNT][KEYFRAME_COUNT]`
+
+## `KEYFRAME`
+| Name | Type | Notes |
+|-|-|-|
+| Time | `UINT32` | The time, in milliseconds, that this key-frame appears at in the animation.
+| Name | `STRING`
+
+## `KEYFRAME_TRANSFORM`
+| Name | Type | Notes |
+|-|-|-|
+| Location | `VECTOR` |
+| Rotation | `QUATERNION` |
 
 ## `ANIM_BINDING`
 
