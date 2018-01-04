@@ -61,10 +61,10 @@ This section appears to be redundantly listing the `Extents` of each `Animation`
 ## `STRING`
 Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed).
 
-| Name   | Type         | Notes |
-|--------|--------------|-|
+| Name | Type | Notes |
+|-|-|-|
 | Length | `UINT16`
-| Data   | `UINT8[LENGTH]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII)
+| Bytes  | `BYTE[LENGTH]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
 
 ## `VECTOR`
 | Name | Type | Notes |
@@ -81,22 +81,22 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 
 
 ## `QUATERNION`
-| Name   | Type         | Notes |
-|--------|--------------|-|
-| W      | `FLOAT32`
-| X      | `FLOAT32`
-| Y      | `FLOAT32`
-| Z      | `FLOAT32`
+| Name | Type | Notes |
+|-|-|-|
+| W | `FLOAT32`
+| X | `FLOAT32`
+| Y | `FLOAT32`
+| Z | `FLOAT32`
 
 ## `PIECE`
-| Name   | Type         | Notes |
-|--------|--------------|-|
-| Unknown Block | `BYTE[16]` | This could be extents `VECTOR` squished between two `INT16`s of unknown purpose.
-| Name | `STRING`
-| Face Count | `UINT32`
-| Faces | `FACE[FACE_COUNT]`
-| Vertex Count | `UINT32`
-| Vertices | `VERTEX[VERTEX_COUNT]`
+| Name | Type | Notes |
+|-|--|-|
+| unknown | `BYTE[16]` | This could be extents `VECTOR` squished between two `INT16`s of an unknown purpose.
+| name| `STRING`
+| face_count| `UINT32`
+| faces | `Face[FaceCount]`
+| vertex_count | `UINT32`
+| vertices | `VERTEX[VERTEX_COUNT]`
 
 ## `FACE`
 | Name   | Type         | Notes |
@@ -149,7 +149,7 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Name | Type | Notes |
 |-|-|-|
 | Time | `UINT32` | The time, in milliseconds, that this key-frame appears at in the animation.
-| Name | `STRING`
+| Name | `STRING` | Most of the time, this is empty, though it appears this string is used to trigger certain actions such as playing sounds.
 
 ## `KEYFRAME_TRANSFORM`
 | Name | Type | Notes |
