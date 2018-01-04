@@ -53,6 +53,11 @@ The nodes block is a flat list of the nodes in [depth-first traversal order](htt
 | Animations | `ANIMATION[COUNT]`
 
 ## Sockets
+| Name | Type | Notes |
+|-|-|-|
+| Count | `UINT32`
+| Sockets | `Socket[Count]`
+
 ## AnimBindings
 This section appears to be redundantly listing the `Extents` of each `Animation` in the file.
 
