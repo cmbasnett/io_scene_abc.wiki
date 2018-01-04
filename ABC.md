@@ -32,11 +32,11 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Unknown | `UINT32`
 
 ## Pieces
-| Name   | Type         | Offset | Notes |
-|--------|--------------|--------|-|
-| Weight Count | `UINT32` | `0x00`
-| Piece Count | `UINT32` | `0x04`
-| Pieces | `PIECE[PIECE_COUNT]` | `0x08`
+| Name | Type | Notes |
+|-|-|-|
+| Weight Count | `UINT32`
+| Piece Count | `UINT32`
+| Pieces | `PIECE[PIECE_COUNT]`
 
 ## Nodes
 The nodes block is a flat list of the nodes in [depth-first traversal order](https://en.wikipedia.org/wiki/Depth-first_search).
