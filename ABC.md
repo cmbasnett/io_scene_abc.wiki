@@ -1,10 +1,9 @@
 This page describes the format for the ABC models found in No One Lives Forever.
 
 # Sections
-The file lists sections.
+The file lists various sections consecutively. Each section begins with it's type, followed by an absolute offset to the next section. The data that follows in the section is dependent on the section's type (see Section Data).
 
 ## Section
-Each section begins with it's type, followed by an absolute offset to the next section. The data that follows in the section is dependent on the section's type  (see .
 
 | Name | Type | Notes |
 |-|-|-|
