@@ -50,8 +50,6 @@ The nodes block is a flat list of the nodes in [depth-first traversal order](htt
 ## Sockets
 ## AnimBindings
 
-
-
 # Data Types
 
 ## `STRING`
@@ -63,11 +61,18 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Data   | `UINT8[LENGTH]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII)
 
 ## `VECTOR`
-| Name   | Type         | Offset | Notes |
-|--------|--------------|--------|-|
-| X      | `FLOAT32` | `0x00` 
-| Y      | `FLOAT32` | `0x04` 
-| Z      | `FLOAT32` | `0x08` 
+| Name | Type | Notes |
+|-|-|-|
+| X | `FLOAT32`
+| Y | `FLOAT32`
+| Z | `FLOAT32`
+
+## `TEXCOORD`
+| Name | Type | Notes |
+|-|-|-|
+| U | `FLOAT32`
+| V | `FLOAT32`
+
 
 ## `QUATERNION`
 | Name   | Type         | Notes |
@@ -90,11 +95,17 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 ## `FACE`
 | Name   | Type         | Notes |
 |--------|--------------|-|
-| Vertices | `VERTEX[3]`
+| Vertices | `FACE_VERTEX[3]`
+
+## `FACE_VERTEX`
+| Name | Type | Notes |
+|-|-|-|
+| Texcoord | `TEXCOORD`
+| Vertex Index | `UINT16`
 
 ## `VERTEX`
-| Name   | Type         | Notes |
-|--------|--------------|-|
+| Name | Type | Notes |
+|-|-|-|
 | Weight Count | `UINT32`
 | Weights | `WEIGHT[WEIGHT_COUNT]`
 | Location | `VECTOR`
@@ -133,3 +144,22 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Keyframe Count | `UINT32`
 | Keyframes | `KEYFRAME[KEYFRAME_COUNT]`
 | Keyframe Transforms | `KEYFRAME_TRANSFORM[NODE_COUNT][KEYFRAME_COUNT]`
+
+## `ANIM_BINDING`
+
+| Name | Type | Notes |
+|-|-|-|
+| Name | `STRING`
+| Extents | `VECTOR`
+| Origin | `VECTOR`
+
+## `SOCKET`
+
+| Name | Type | Notes |
+|-|-|-|
+| Node Index | `UINT32`
+| Name | `STRING`
+| Unknown | `BYTE[8]`
+| Unknown | `FLOAT32`
+| Unknown | `BYTE[8]`
+| Location | `VECTOR`
