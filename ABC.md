@@ -14,9 +14,9 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Section Data
 
 ## Header
-| Name   | Type         | Notes |
-|--------|--------------|-|
-| Unkown| `UINT32` | Mostly `12` or `9`
+| Name | Type | Notes |
+|-|-|-|
+| Unknown | `UINT32` | Mostly `12` or `9`
 | Unknown | `UINT32`
 | Animation Count | `UINT32`
 | Node Count | `UINT32`
