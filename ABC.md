@@ -25,7 +25,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Face Count |  `UINT32`
 | Vertex Count | `UINT32`
 | Weight Count | `UINT32`
-| Unknown | `UINT32`
+| LOD Count | `UINT32`
 | Socket Count | `UINT32`
 | Unknown | `UINT32`
 | Unknown | `UINT32`
@@ -101,16 +101,23 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 ## `PIECE`
 | Name | Type | Notes |
 |-|--|-|
-| unknown | `BYTE[16]` | This could be extents `VECTOR` squished between two `INT16`s of an unknown purpose.
-| name| `STRING`
-| face_count| `UINT32`
-| faces | `Face[FaceCount]`
-| vertex_count | `UINT32`
-| vertices | `VERTEX[VERTEX_COUNT]`
+| Unknown | `UINT16`
+| User Dimensions | `VECTOR`
+| Unknown | `UINT16`
+| Name | `STRING`
+| LODs | `LOD[LOD_COUNT]`
+
+## `LOD`
+| Name | Type | Notes |
+|-|--|-|
+| FaceCount | `UINT32`
+| Faces | `Face[FaceCount]`
+| VertexCount | `UINT32`
+| Vertices | `Vertex[VertexCount]`
 
 ## `FACE`
-| Name   | Type         | Notes |
-|--------|--------------|-|
+| Name | Type | Notes |
+|-|-|-|
 | Vertices | `FACE_VERTEX[3]`
 
 ## `FACE_VERTEX`
