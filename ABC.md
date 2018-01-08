@@ -41,11 +41,18 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Nodes
 The nodes block is a flat list of the nodes in [depth-first traversal order](https://en.wikipedia.org/wiki/Depth-first_search).
 
-| Name   | Type         | Notes |
-|--------|--------------|-|
+| Name | Type | Notes |
+|-|-|-|
 | Nodes  | `NODE[NODE_COUNT]` | 
 
 ## ChildModels
+The term "Child Models" actually seems like a bit of a misnomer, since this is used to inherit the animations of *other* models. A more appropriate name might be "Base Models". It's interesting to note that the number of base models appears to be one more than it actually is. The first entry appears to be a `ChildModel` with an empty name.
+
+| Name | Type | Notes |
+|-|-|-|
+| Count | `UINT16` | 
+| ChildModels | `ChildModel[ChildModelCount]`
+
 ## Animation
 | Name | Type | Notes |
 |-|-|-|
