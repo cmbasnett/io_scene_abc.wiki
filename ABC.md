@@ -16,12 +16,12 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Header
 | Name   | Type         | Notes |
 |--------|--------------|-|
-| Version | `UINT32` | Always `0x12`?
+| Unkown| `UINT32` | Mostly `12` or `9`
 | Unknown | `UINT32`
 | Animation Count | `UINT32`
 | Node Count | `UINT32`
 | Piece Count | `UINT32`
-| Unknown | `UINT32`
+| Child Model Count | `UINT32`
 | Face Count |  `UINT32`
 | Vertex Count | `UINT32`
 | Weight Count | `UINT32`
