@@ -16,8 +16,8 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Header
 | Name | Type | Notes |
 |-|-|-|
-| Unknown | `UINT32` | Mostly `12` or `9`
-| Unknown | `UINT32`
+| Version | `UINT32` | Versions found in the NOLF are 9, 11 and 12. There are very subtle differences.
+| Keyframe Count | `UINT32` | 
 | Animation Count | `UINT32`
 | Node Count | `UINT32`
 | Piece Count | `UINT32`
@@ -27,9 +27,14 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Weight Count | `UINT32`
 | LOD Count | `UINT32`
 | Socket Count | `UINT32`
-| Unknown | `UINT32`
-| Unknown | `UINT32`
-| Unknown | `UINT32`
+| Weight Set Count | `UINT32`
+| String Count | `UINT32`
+| String Length Total | `UINT32`
+| Command String | `STRING`
+| Internal Radius | `FLOAT32`
+| LOD Distance Count | `UINT32`
+| Padding | `BYTE[60]`
+| LOD Distances | `FLOAT32[LOD Distance Count]`
 
 ## Pieces
 | Name | Type | Notes |
