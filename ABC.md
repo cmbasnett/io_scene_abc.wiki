@@ -7,7 +7,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 
 | Name | Type | Notes |
 |-|-|-|
-| Type | `STRING`
+| Type | `String`
 | Next Section Offset | `UINT32` | Offset is relative to the beginning of the file.
 | Data | Variable (see below)
 
