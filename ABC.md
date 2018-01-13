@@ -39,8 +39,8 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Pieces
 | Name | Type | Notes |
 |-|-|-|
-| Weight Count | `UINT32`
-| Piece Count | `UINT32`
+| WeightCount | `UINT32`
+| PieceCount | `UINT32`
 | Pieces | `PIECE[PIECE_COUNT]`
 
 ## Nodes
@@ -61,8 +61,8 @@ The term "Child Models" actually seems like a bit of a misnomer, since this is u
 ## Animation
 | Name | Type | Notes |
 |-|-|-|
-| Count | `UINT32`
-| Animations | `ANIMATION[COUNT]`
+| Count | `uint32`
+| Animations | `Animation[Count]`
 
 ## Sockets
 | Name | Type | Notes |
@@ -75,7 +75,7 @@ This section appears to be redundantly listing the `Extents` of each `Animation`
 
 | Name | Type | Notes |
 |-|-|-|
-| Count | `UINT32`
+| Count | `uint32`
 | AnimBindings | `AnimBinding[Count]`
 
 # Data Types
@@ -85,122 +85,118 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 
 | Name | Type | Notes |
 |-|-|-|
-| length | `uint16`
-| bytes | `uint8[length]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
+| Length | `uint16`
+| Bytes | `uint8[length]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
 
-## `VECTOR`
+## `Vector`
 | Name | Type | Notes |
 |-|-|-|
-| X | `FLOAT32`
-| Y | `FLOAT32`
-| Z | `FLOAT32`
+| X | `float32`
+| Y | `float32`
+| Z | `float32`
 
-## `TEXCOORD`
+## `TexCoord`
 | Name | Type | Notes |
 |-|-|-|
-| U | `FLOAT32`
-| V | `FLOAT32`
+| U | `float32`
+| V | `float32`
 
 
-## `QUATERNION`
+## `Quaternion`
 | Name | Type | Notes |
 |-|-|-|
-| W | `FLOAT32`
-| X | `FLOAT32`
-| Y | `FLOAT32`
-| Z | `FLOAT32`
+| W | `float32`
+| X | `float32`
+| Y | `float32`
+| Z | `float32`
 
-## `PIECE`
+## `Piece`
 | Name | Type | Notes |
 |-|--|-|
-| Unknown | `UINT16`
-| User Dimensions | `VECTOR`
-| Unknown | `UINT16`
-| Name | `STRING`
-| LODs | `LOD[LOD_COUNT]`
+| Unknown | `uint16`
+| User Dimensions | `Vector`
+| Unknown | `uint16`
+| Name | `String`
+| LODs | `LOD[LODCount]`
 
 ## `LOD`
 | Name | Type | Notes |
 |-|--|-|
-| FaceCount | `UINT32`
+| FaceCount | `uint32`
 | Faces | `Face[FaceCount]`
-| VertexCount | `UINT32`
+| VertexCount | `uint32`
 | Vertices | `Vertex[VertexCount]`
 
-## `FACE`
+## `Face`
 | Name | Type | Notes |
 |-|-|-|
-| Vertices | `FACE_VERTEX[3]`
+| Vertices | `FaceVertex[3]`
 
-## `FACE_VERTEX`
+## `FaceVertex`
 | Name | Type | Notes |
 |-|-|-|
-| Texcoord | `TEXCOORD`
-| Vertex Index | `UINT16`
+| Texcoord | `TexCoord`
+| Vertex Index | `uint16`
 
-## `VERTEX`
+## `Vertex`
 | Name | Type | Notes |
 |-|-|-|
-| Weight Count | `UINT32`
-| Weights | `WEIGHT[WEIGHT_COUNT]`
-| Location | `VECTOR`
-| Normal | `VECTOR`
+| WeightCount | `uint32`
+| Weights | `Weight[WeightCount]`
+| Location | `Vector`
+| Normal | `Vector`
 
-## `WEIGHT`
+## `Weight`
 | Name   | Type         | Notes |
 |--------|--------------|-|
-| Node Index | `UINT32`
-| Location | `VECTOR`
-| Bias | `FLOAT32`
+| NodeIndex | `uint32`
+| Location | `Vector`
+| Bias | `float32`
 
-## `NODE`
-| Name   | Type         | Notes |
-|--------|--------------|-|
-| Name | `STRING`
-| Index | `UINT16`
-| Unknown | `UINT8`
-| Matrix | `FLOAT32[16]`
-| Child Count | `UINT32`
+## `Node`
+| Name | Type | Notes |
+|-|-|-|
+| Name | `String`
+| Index | `uint16`
+| Unknown | `uint8`
+| Matrix | `float32[16]`
+| ChildCount | `uint32`
 
-## `ANIMATION`
+## `Animation`
+| Name | Type | Notes |
+|-|-|-|
+| Extents | `Vector`
+| Name | `String`
+| Unknown | `int32` | Value is `-1` the vast majority of the time, though there are some exceptions (see `PLAYERBASE.ABC` and `DOG_ACTION.ABC`).
+| Interpolation Time | `uint32` | The time, in milliseconds, it takes to interpolate playing this this animation.
+| KeyframeCount | `uint32`
+| Keyframes | `Keyframe[KeyframeCount]`
+| Keyframe Transforms | `KeyframeTransform[NodeCount][KeyframeCount]`
+
+## `Keyframe`
+| Name | Type | Notes |
+|-|-|-|
+| Time | `uint32` | The time, in milliseconds, that this key-frame appears at in the animation.
+| String | `String` | This string provides animation-based cues to the game code.
+
+## `KeyframeTransform`
+| Name | Type | Notes |
+|-|-|-|
+| Location | `Vector` |
+| Rotation | `Quaternion` |
+
+## `AnimBinding`
 
 | Name | Type | Notes |
 |-|-|-|
-| Extents | `VECTOR`
-| Name | `STRING`
-| Unknown | `INT32` | Value is `-1` the vast majority of the time, though there are some exceptions (see `PLAYERBASE.ABC` and `DOG_ACTION.ABC`).
-| Framerate | `UINT32`
-| Keyframe Count | `UINT32`
-| Keyframes | `KEYFRAME[KEYFRAME_COUNT]`
-| Keyframe Transforms | `KEYFRAME_TRANSFORM[NODE_COUNT][KEYFRAME_COUNT]`
+| Name | `String`
+| Extents | `Vector`
+| Origin | `Vector`
 
-## `KEYFRAME`
+## `Socket`
 | Name | Type | Notes |
 |-|-|-|
-| Time | `UINT32` | The time, in milliseconds, that this key-frame appears at in the animation.
-| Name | `STRING` | Most of the time, this is empty, though it appears this string is used to trigger certain actions such as playing sounds.
-
-## `KEYFRAME_TRANSFORM`
-| Name | Type | Notes |
-|-|-|-|
-| Location | `VECTOR` |
-| Rotation | `QUATERNION` |
-
-## `ANIM_BINDING`
-
-| Name | Type | Notes |
-|-|-|-|
-| Name | `STRING`
-| Extents | `VECTOR`
-| Origin | `VECTOR`
-
-## `SOCKET`
-
-| Name | Type | Notes |
-|-|-|-|
-| Node Index | `UINT32`
-| Name | `STRING`
-| Unknown | `BYTE[8]`
-| Unknown | `FLOAT32`
-| Unknown | `BYTE[8]`
-| Location | `VECTOR`
+| Node Index | `uint32`
+| Name | `String`
+| Rotation | `Quaternion`
+| Location | `Vector`
