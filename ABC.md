@@ -16,39 +16,39 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Header
 | Name | Type | Notes |
 |-|-|-|
-| Version | `UINT32` |
-| Keyframe Count | `UINT32` | 
-| Animation Count | `UINT32`
-| Node Count | `UINT32`
-| Piece Count | `UINT32`
-| Child Model Count | `UINT32`
-| Face Count |  `UINT32`
-| Vertex Count | `UINT32`
-| Weight Count | `UINT32`
-| LOD Count | `UINT32`
-| Socket Count | `UINT32`
-| Weight Set Count | `UINT32`
-| String Count | `UINT32`
-| String Length Total | `UINT32`
-| Command String | `STRING`
-| Internal Radius | `FLOAT32`
-| LOD Distance Count | `UINT32`
-| Padding | `BYTE[60]` | This is a bitfield of zeroes in every file in the game.
-| LOD Distances | `FLOAT32[LOD Distance Count]`
+| Version | `uint32` |
+| KeyframeCount | `uint32` | 
+| AnimationCount | `uint32`
+| NodeCount | `uint32`
+| PieceCount | `uint32`
+| ChildModelCount | `uint32`
+| FaceCount |  `uint32`
+| VertexCount | `uint32`
+| WeightCount | `uint32`
+| LODCount | `uint32`
+| SocketCount | `uint32`
+| WeightSetCount | `uint32`
+| StringCount | `uint32`
+| StringLengthTotal | `uint32`
+| CommandString | `String`
+| InternalRadius | `float32`
+| LODDistanceCount | `uint32`
+| Padding | `uint8[60]` | This is a bit-field of zeroes for every file in the game.
+| LODDistances | `float32[LODDistanceCount]`
 
 ## Pieces
 | Name | Type | Notes |
 |-|-|-|
-| WeightCount | `UINT32`
-| PieceCount | `UINT32`
-| Pieces | `PIECE[PIECE_COUNT]`
+| WeightCount | `uint32`
+| PieceCount | `uint32`
+| Pieces | `Piece[PieceCount]`
 
 ## Nodes
 The nodes block is a flat list of the nodes in [depth-first traversal order](https://en.wikipedia.org/wiki/Depth-first_search).
 
 | Name | Type | Notes |
 |-|-|-|
-| Nodes  | `NODE[NODE_COUNT]` | 
+| Nodes  | `Node[NodeCount]` | 
 
 ## ChildModels
 The term "Child Models" actually seems like a bit of a misnomer, since this is used to inherit the animations of *other* models. A more appropriate name might be "Base Models". It's interesting to note that the number of base models appears to be one more than it actually is. The first entry appears to be a `ChildModel` with an empty name.
@@ -67,7 +67,7 @@ The term "Child Models" actually seems like a bit of a misnomer, since this is u
 ## Sockets
 | Name | Type | Notes |
 |-|-|-|
-| Count | `UINT32`
+| Count | `uint32`
 | Sockets | `Socket[Count]`
 
 ## AnimBindings
@@ -100,7 +100,6 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 |-|-|-|
 | U | `float32`
 | V | `float32`
-
 
 ## `Quaternion`
 | Name | Type | Notes |
@@ -136,7 +135,7 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Name | Type | Notes |
 |-|-|-|
 | Texcoord | `TexCoord`
-| Vertex Index | `uint16`
+| VertexIndex | `uint16`
 
 ## `Vertex`
 | Name | Type | Notes |
