@@ -33,7 +33,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Command String | `STRING`
 | Internal Radius | `FLOAT32`
 | LOD Distance Count | `UINT32`
-| Padding | `BYTE[60]`
+| Padding | `BYTE[60]` | This is a bitfield of zeroes in every file in the game.
 | LOD Distances | `FLOAT32[LOD Distance Count]`
 
 ## Pieces
@@ -168,11 +168,13 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 |-|-|-|
 | Extents | `VECTOR`
 | Name | `STRING`
-| Unknown | `INT32` | Always `-1`
+| Unknown | `INT32` | 
 | Framerate | `UINT32`
 | Keyframe Count | `UINT32`
 | Keyframes | `KEYFRAME[KEYFRAME_COUNT]`
 | Keyframe Transforms | `KEYFRAME_TRANSFORM[NODE_COUNT][KEYFRAME_COUNT]`
+
+> `Unknown` value is -1 the vast majority of the time. The only exceptions are in `CHARS\MODELS\BASEMODEL.ABC` and `CHARS\MODELS\DOG_ACTION.ABC`, where `0` and `18` can be found.
 
 ## `KEYFRAME`
 | Name | Type | Notes |
