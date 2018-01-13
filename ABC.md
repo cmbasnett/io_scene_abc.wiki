@@ -80,13 +80,13 @@ This section appears to be redundantly listing the `Extents` of each `Animation`
 
 # Data Types
 
-## `STRING`
+## `String`
 Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_science)#Length-prefixed).
 
 | Name | Type | Notes |
 |-|-|-|
-| Length | `UINT16`
-| Bytes  | `BYTE[LENGTH]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
+| length | `uint16`
+| bytes | `uint8[length]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
 
 ## `VECTOR`
 | Name | Type | Notes |
