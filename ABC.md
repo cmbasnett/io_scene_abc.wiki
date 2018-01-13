@@ -168,13 +168,11 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 |-|-|-|
 | Extents | `VECTOR`
 | Name | `STRING`
-| Unknown | `INT32` | 
+| Unknown | `INT32` | Value is `-1` the vast majority of the time, though there are some exceptions (see `PLAYERBASE.ABC` and `DOG_ACTION.ABC`).
 | Framerate | `UINT32`
 | Keyframe Count | `UINT32`
 | Keyframes | `KEYFRAME[KEYFRAME_COUNT]`
 | Keyframe Transforms | `KEYFRAME_TRANSFORM[NODE_COUNT][KEYFRAME_COUNT]`
-
-> `Unknown` value is -1 the vast majority of the time. The only exceptions are in `CHARS\MODELS\BASEMODEL.ABC` and `CHARS\MODELS\DOG_ACTION.ABC`, where `0` and `18` can be found.
 
 ## `KEYFRAME`
 | Name | Type | Notes |
