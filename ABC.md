@@ -8,7 +8,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Name | Type | Notes |
 |-|-|-|
 | Type | `String`
-| Next Section Offset | `UINT32` | Offset is relative to the beginning of the file.
+| Next Section Offset | `uint32` | Offset is relative to the beginning of the file.
 | Data | Variable (see below)
 
 ## Section Data
