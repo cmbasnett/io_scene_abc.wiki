@@ -10,7 +10,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Name | Type | Notes |
 |-|-|-|
 | Type | `String`
-| Next Section Offset | `uint32` | Offset is relative to the beginning of the file.
+| NextSectionOffset | `uint32` | Offset is relative to the beginning of the file (absolute offset).
 | Data | Variable (see below)
 
 ## Section Data
@@ -37,6 +37,8 @@ The file lists various sections consecutively. Each section begins with it's typ
 | LODDistanceCount | `uint32`
 | Padding | `uint8[60]` | This is a bit-field of zeroes for every file in the game.
 | LODDistances | `float32[LODDistanceCount]`
+
+Many of these values are redundant (e.g. `NodeCount`), as these values can be found in their associated sections.
 
 ## Pieces
 | Name | Type | Notes |
