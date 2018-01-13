@@ -16,7 +16,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 ## Header
 | Name | Type | Notes |
 |-|-|-|
-| Version | `UINT32` | Versions found in the NOLF are 9, 11 and 12. There are very subtle differences.
+| Version | `UINT32` |
 | Keyframe Count | `UINT32` | 
 | Animation Count | `UINT32`
 | Node Count | `UINT32`
