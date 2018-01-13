@@ -86,7 +86,7 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 | Name | Type | Notes |
 |-|-|-|
 | Length | `uint16`
-| Bytes | `uint8[length]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
+| Bytes | `uint8[Length]` | [ASCII-encoded](https://en.wikipedia.org/wiki/ASCII) bytes.
 
 ## `Vector`
 | Name | Type | Notes |
