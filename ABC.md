@@ -38,13 +38,13 @@ The file lists various sections consecutively. Each section begins with it's typ
 | Padding | `uint8[60]` | This is a bit-field of zeroes for every file in the game.
 | LODDistances | `float32[LODDistanceCount]`
 
-`StringCount` is the total number of *unique*, *non-empty* strings found in a specific subset of data within the file.
+`StringCount` is the total number of *unique*, *non-empty* strings in:
 
 * Command string
-* Animation names
-* Child model names
-* Keyframe strings
 * Node names
+* Child model names
+* Animation names
+* Keyframe strings
 
 `StringLengthTotal` is the summed length of all of the strings.
 
