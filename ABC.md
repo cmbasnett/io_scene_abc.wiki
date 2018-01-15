@@ -30,15 +30,25 @@ The file lists various sections consecutively. Each section begins with it's typ
 | LODCount | `uint32`
 | SocketCount | `uint32`
 | WeightSetCount | `uint32`
-| StringCount | `uint32`
-| StringLengthTotal | `uint32`
+| StringCount | `uint32` | See below.
+| StringLengthTotal | `uint32` | See below.
 | CommandString | `String`
 | InternalRadius | `float32`
 | LODDistanceCount | `uint32`
 | Padding | `uint8[60]` | This is a bit-field of zeroes for every file in the game.
 | LODDistances | `float32[LODDistanceCount]`
 
-Many of these values are redundant (e.g. `NodeCount`), as these values can be found in their associated sections.
+`StringCount` is the total number of *unique*, *non-empty* strings found in a specific subset of data within the file.
+
+* Command string
+* Animation names
+* Child model names
+* Keyframe strings
+* Node names
+
+`StringLengthTotal` is the summed length of all of the strings.
+
+The purpose of these two variables is unknown, but one can speculate that it's likely used for some sort of memory mapping scheme within the engine.
 
 ## Pieces
 | Name | Type | Notes |
