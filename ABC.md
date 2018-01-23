@@ -40,7 +40,7 @@ The file lists various sections consecutively. Each section begins with it's typ
 
 `StringCount` is the total number of *unique*, *non-empty* strings in:
 
-* Command string
+* Command string (counts as 1, unless empty)
 * Node names
 * Child model names
 * Animation names
