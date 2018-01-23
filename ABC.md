@@ -126,9 +126,11 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 ## `Piece`
 | Name | Type | Notes |
 |-|--|-|
-| Unknown | `uint16`
-| User Dimensions | `Vector`
-| Unknown | `uint16`
+| Material Index | `uint16`
+| Specular Power | `float32` | `(0..100)`
+| Specular Scale | `float32` | `(-10..10)`
+| LOD Weight | `float32`
+| Unknown | `uint16` | Always `0`.
 | Name | `String`
 | LODs | `LOD[LODCount]`
 
@@ -171,9 +173,16 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 |-|-|-|
 | Name | `String`
 | Index | `uint16`
-| Unknown | `uint8`
+| Flags | `uint8` | See flags below.
 | Matrix | `float32[16]`
 | ChildCount | `uint32`
+
+### Node Flags
+
+| Name | Type | Notes |
+|-|-|-|
+| Removable | `0x01` | The word "removable" was gleaned from ModelEdit, where nodes with this flag are marked as `(removable)`. It's not yet know what this means, exactly.
+| RelativePlacement | `0x02` | Checking a node's checkbox in ModelEdit turns this flag on. According to official Lithtech documentation: "If a node name has a check in its check box, the node will be placed relative to its parent, only the rotation will be used from the animation data. Not checking these where needed will cause bone lengths to be transferred from a child model to the parent, causing potentially strange looking scaling of a character".
 
 ## `Animation`
 | Name | Type | Notes |
