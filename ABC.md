@@ -118,10 +118,10 @@ Strings are [length-prefixed](https://en.wikipedia.org/wiki/String_(computer_sci
 ## `Quaternion`
 | Name | Type | Notes |
 |-|-|-|
-| W | `float32`
 | X | `float32`
 | Y | `float32`
 | Z | `float32`
+| W | `float32`
 
 ## `Piece`
 | Name | Type | Notes |
