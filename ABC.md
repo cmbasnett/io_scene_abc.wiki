@@ -1,6 +1,6 @@
 This page describes the format for the ABC models found in No One Lives Forever.
 
-All binary values numeric values are in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte-order.
+All binary numeric values are in [little-endian](https://en.wikipedia.org/wiki/Endianness#Little-endian) byte-order.
 
 # Sections
 The file lists various sections consecutively. Each section begins with it's type, followed by an absolute offset to the next section. The data that follows in the section is dependent on the section's type (see Section Data).
